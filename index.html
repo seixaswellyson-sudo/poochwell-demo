@@ -1,0 +1,209 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>PoochWell</title><meta name="description" content="Gourmet healthy dog recipes and wellness guides for your best friend."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Varela+Round&family=Nunito+Sans:wght@300;400;600;700&display=swap" rel="stylesheet"><style>
+:root{--accent:#fb923c;--bg:#0a0a0f;--bg2:#101018;--card:#14141d;--text:#f4f4f6;--muted:#9a9aa8;--radius:18px}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Nunito Sans',system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.brand{font-family:'Varela Round',sans-serif}
+::selection{background:var(--accent);color:#fff}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:16px 28px;background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03) 60%,rgba(10,10,15,.28));backdrop-filter:blur(20px) saturate(1.7);-webkit-backdrop-filter:blur(20px) saturate(1.7);border-bottom:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 10px 34px rgba(0,0,0,.28)}
+nav::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(251,146,60,0.45),transparent);opacity:.8}
+.brand{font-weight:800;font-size:1.05rem;letter-spacing:.2px}
+.brand span{color:var(--accent)}
+.nav-cta{background:var(--accent);color:#fff;text-decoration:none;font-weight:600;font-size:.85rem;padding:10px 18px;border-radius:999px;transition:transform .25s ease,box-shadow .25s ease}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(251,146,60,0.45)}
+.hero{position:relative;min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 24px 80px;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;animation:float 12s ease-in-out infinite}
+.b1{width:420px;height:420px;background:rgba(251,146,60,0.35);top:-120px;left:-120px}
+.b2{width:360px;height:360px;background:rgba(251,146,60,0.22);bottom:-100px;right:-80px;animation-delay:-6s}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,30px) scale(1.08)}}
+.kicker{opacity:0;animation:fadein .9s ease .1s forwards;display:inline-block;font-size:.78rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);border:1px solid rgba(251,146,60,0.40);padding:8px 18px;border-radius:999px;margin-bottom:28px;background:rgba(251,146,60,0.08)}
+.hero h1{font-size:clamp(2.4rem,6vw,4.4rem);font-weight:800;line-height:1.08;max-width:900px}
+.hero h1 .grad{background:linear-gradient(120deg,var(--accent),#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 .word{display:inline-block;margin-right:.26em;opacity:0;transform:translateY(24px) rotate(2deg);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
+.hero h1 .word:last-child{margin-right:0}
+@keyframes rise{to{opacity:1;transform:translateY(0) rotate(0)}}
+.hero p{margin-top:22px;color:var(--muted);font-size:1.08rem;max-width:560px;line-height:1.65;opacity:0;animation:fadein 1s ease .7s forwards}
+@keyframes fadein{to{opacity:1}}
+.hero-cta{margin-top:38px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center;opacity:0;animation:fadein 1s ease .95s forwards}
+.btn-primary{background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:15px 34px;border-radius:999px;font-size:.98rem;transition:transform .25s ease,box-shadow .25s ease}
+.btn-primary:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 14px 34px rgba(251,146,60,0.50)}
+.btn-ghost{border:1px solid rgba(255,255,255,.16);color:var(--text);text-decoration:none;font-weight:600;padding:15px 30px;border-radius:999px;font-size:.98rem;transition:border-color .25s,background .25s}
+.btn-ghost:hover{border-color:rgba(251,146,60,0.60);background:rgba(251,146,60,0.08)}
+section{padding:120px 24px}
+.wrap{max-width:1120px;margin:0 auto}
+.sec-head{text-align:center;margin-bottom:56px}
+.sec-head .tag{color:var(--accent);font-weight:600;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase}
+.sec-head h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:26px}
+.card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius);overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s,box-shadow .35s;opacity:0;transform:translateY(30px)}
+.card.in{opacity:1;transform:translateY(0)}
+.card:hover{transform:translateY(-8px);border-color:rgba(251,146,60,0.45);box-shadow:0 22px 44px rgba(0,0,0,.5)}
+.card .imgw{aspect-ratio:4/3;overflow:hidden;background:var(--bg2);position:relative}.card .pz{position:absolute;inset:-8% 0;will-change:transform}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;pointer-events:none}
+.card:hover img{transform:scale(1.06)}
+.card .body{padding:20px 22px 24px}
+.card h3{font-size:1.02rem;font-weight:700;line-height:1.35;min-height:2.6em}
+.price{color:var(--accent);font-weight:800;font-size:1.15rem;margin:12px 0 16px}
+.card .get{display:inline-block;width:100%;text-align:center;background:transparent;border:1px solid rgba(251,146,60,0.55);color:var(--text);text-decoration:none;font-weight:600;font-size:.9rem;padding:12px;border-radius:12px;transition:background .25s,color .25s}
+.card .get:hover{background:var(--accent);color:#fff}
+.about{background:var(--bg2);border-top:1px solid rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.05)}
+.about .wrap{max-width:760px;text-align:center}
+.about p{color:var(--muted);line-height:1.8;font-size:1.05rem;margin-top:20px}
+.cta-band{text-align:center;padding:110px 24px}
+.cta-band h2{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;max-width:760px;margin:0 auto}
+.cta-band p{color:var(--muted);margin:20px auto 36px;max-width:520px;line-height:1.7}
+footer{padding:40px 24px 90px;text-align:center;color:var(--muted);font-size:.85rem;border-top:1px solid rgba(255,255,255,.05)}
+.fab{position:fixed;right:22px;bottom:22px;z-index:60;width:58px;height:58px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 28px rgba(251,146,60,0.55);transition:transform .25s ease;text-decoration:none}
+.fab:hover{transform:scale(1.1)}
+.fab svg{width:26px;height:26px;fill:#fff}
+.badge{position:fixed;left:14px;bottom:14px;z-index:60;font-size:.68rem;font-weight:600;letter-spacing:.04em;color:rgba(255,255,255,.55);background:rgba(10,10,15,.72);border:1px solid rgba(255,255,255,.12);padding:7px 12px;border-radius:8px;backdrop-filter:blur(8px);pointer-events:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.nav-cta,.btn-primary,.btn-ghost,.card .get{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}}
+.burger{display:flex;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:10px;z-index:80}
+.burger span{display:block;width:22px;height:2px;background:var(--text);border-radius:2px;transition:transform .35s cubic-bezier(.2,.7,.2,1),opacity .25s}
+body.menu-open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+body.menu-open .burger span:nth-child(2){opacity:0}
+body.menu-open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+body.menu-open nav{z-index:80}
+.moverlay{position:fixed;inset:0;z-index:70;background:rgba(8,8,13,.92);backdrop-filter:blur(22px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;opacity:0;pointer-events:none;transition:opacity .4s ease}
+body.menu-open .moverlay{opacity:1;pointer-events:auto}
+.moverlay a{font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(1.9rem,7vw,3.1rem);color:var(--text);text-decoration:none;padding:10px 18px;opacity:0;transform:translateY(26px);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.7,.2,1),color .25s}
+.moverlay a:hover{color:var(--accent)}
+body.menu-open .moverlay a{opacity:1;transform:translateY(0)}
+body.menu-open .moverlay a:nth-child(1){transition-delay:.08s}body.menu-open .moverlay a:nth-child(2){transition-delay:.16s}body.menu-open .moverlay a:nth-child(3){transition-delay:.24s}body.menu-open .moverlay a:nth-child(4){transition-delay:.32s}
+.cur-d,.cur-r{position:fixed;top:0;left:0;z-index:90;pointer-events:none;border-radius:50%;display:none}
+.cur-d{width:8px;height:8px;background:var(--accent)}
+.cur-r{width:38px;height:38px;border:1.5px solid rgba(251,146,60,0.60);transition:width .25s,height .25s,border-color .25s}
+body.cur-big .cur-r{width:64px;height:64px;border-color:var(--accent)}
+@media(hover:hover) and (pointer:fine){body{cursor:none}a,button,.card{cursor:none}.cur-d,.cur-r{display:block}}
+@media(max-width:640px){.hero{min-height:86vh}.card h3{min-height:0}}
+</style></head><body><nav><div class="brand">PoochWell</div><div style="display:flex;align-items:center;gap:14px"><a class="nav-cta" href="https://payhip.com/PoochWell/" target="_blank" rel="noopener">Visit store</a><button class="burger" aria-label="Menu" onclick="document.body.classList.toggle('menu-open')"><span></span><span></span><span></span></button></div></nav><div class="moverlay"><a href="#products" onclick="document.body.classList.remove('menu-open')">Products</a><a href="#about" onclick="document.body.classList.remove('menu-open')">About</a><a href="https://payhip.com/PoochWell" target="_blank" rel="noopener">Contact</a><a href="https://payhip.com/PoochWell/" target="_blank" rel="noopener">Visit store</a></div><div class="cur-d"></div><div class="cur-r"></div><style>
+.tgh{position:relative;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.tgh-band{position:absolute;inset:0;pointer-events:none;transition:opacity .5s}
+.tgh-tile{position:absolute;transform-style:preserve-3d}
+.tgh-slice{position:absolute;top:0;overflow:hidden;background:#1a1a24}
+.tgh-slice img{position:absolute;top:0;max-width:none;object-fit:cover;display:block}
+.tgh-veil{position:absolute;inset:0;background:radial-gradient(ellipse 62% 52% at 50% 52%,rgba(8,8,14,.82),rgba(8,8,14,.28) 62%,transparent);pointer-events:none}
+.tgh-content{position:relative;z-index:5;padding:120px 24px 80px;display:flex;flex-direction:column;align-items:center}
+.tgh-h1{font-size:clamp(2.4rem,6vw,4.4rem);font-weight:800;line-height:1.08;max-width:900px;margin:0}
+.tgh-h1 .grad{background:linear-gradient(120deg,var(--accent),#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tgh-h1 .word{display:inline-block;margin-right:.26em;opacity:0;transform:translateY(24px) rotate(2deg);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
+.tgh-h1 .word:last-child{margin-right:0}
+.tgh-p{margin-top:22px;color:var(--muted);font-size:1.08rem;max-width:560px;line-height:1.65;opacity:0;animation:fadein 1s ease .7s forwards}
+.tgh-h1,.tgh-p{text-shadow:0 2px 18px rgba(0,0,0,.7),0 0 4px rgba(0,0,0,.5)}
+@media(max-width:640px){.tgh-veil{background:radial-gradient(ellipse 92% 62% at 50% 50%,rgba(8,8,14,.92),rgba(8,8,14,.6) 68%,rgba(8,8,14,.3))}}
+@media(prefers-reduced-motion:reduce){.tgh-tile{animation-play-state:paused!important}}
+</style><header class="tgh" id="tgh"><div class="tgh-band" id="tghBand" style="opacity:0"></div><div class="tgh-veil"></div><div class="tgh-content"><span class="kicker">Dog health &amp; recipes</span><h1 class="tgh-h1"><span class="word">Happy, </span><span class="word grad">healthy </span><span class="word">dogs </span></h1><p class="tgh-p">Gourmet healthy dog recipes and wellness guides for your best friend.</p><div class="hero-cta"><a class="btn-primary" href="#products">Explore products</a><a class="btn-ghost" href="https://payhip.com/PoochWell" target="_blank" rel="noopener">Get in touch</a></div></div></header><style></style><script>
+(function(){
+var IMGS=["https://payhip.com/cdn-cgi/image/format=auto,width=750/https://pe56d.s3.amazonaws.com/o_1k1riv2ulv3a968fla1enforv1b.png","https://payhip.com/cdn-cgi/image/format=auto,width=750/https://pe56d.s3.amazonaws.com/o_1jof7fsis1g7rjk31uc71v981n4s15.png","https://payhip.com/cdn-cgi/image/format=auto,width=750/https://pe56d.s3.amazonaws.com/o_1k1riv2ulv3a968fla1enforv1b.png","https://payhip.com/cdn-cgi/image/format=auto,width=750/https://pe56d.s3.amazonaws.com/o_1jof7fsis1g7rjk31uc71v981n4s15.png","https://payhip.com/cdn-cgi/image/format=auto,width=750/https://pe56d.s3.amazonaws.com/o_1k1riv2ulv3a968fla1enforv1b.png","https://payhip.com/cdn-cgi/image/format=auto,width=750/https://pe56d.s3.amazonaws.com/o_1jof7fsis1g7rjk31uc71v981n4s15.png","https://payhip.com/cdn-cgi/image/format=auto,width=750/https://pe56d.s3.amazonaws.com/o_1k1riv2ulv3a968fla1enforv1b.png","https://payhip.com/cdn-cgi/image/format=auto,width=750/https://pe56d.s3.amazonaws.com/o_1jof7fsis1g7rjk31uc71v981n4s15.png","https://payhip.com/cdn-cgi/image/format=auto,width=750/https://pe56d.s3.amazonaws.com/o_1k1riv2ulv3a968fla1enforv1b.png","https://payhip.com/cdn-cgi/image/format=auto,width=750/https://pe56d.s3.amazonaws.com/o_1jof7fsis1g7rjk31uc71v981n4s15.png","https://payhip.com/cdn-cgi/image/format=auto,width=750/https://pe56d.s3.amazonaws.com/o_1k1riv2ulv3a968fla1enforv1b.png","https://payhip.com/cdn-cgi/image/format=auto,width=750/https://pe56d.s3.amazonaws.com/o_1jof7fsis1g7rjk31uc71v981n4s15.png"];
+var SLICES=16,CAMERA=1.6,MAXW=55,BEND=80*Math.PI/180,AXIS=56,FADE=12,GAP=6,SPEED=4,ASPECT=16/9;
+var band=document.getElementById('tghBand'),hero=document.getElementById('tgh');
+if(!band||!hero||!IMGS.length)return;
+function arc(b){return (CAMERA-1+Math.cos(b))/(2*CAMERA*Math.sin(b))}
+function deg(r){return r*180/Math.PI}
+var tiles=[];
+function measure(W,H){
+var h=Math.min(0.26*H,(MAXW/100)*W/ASPECT);
+var radius=W*arc(BEND);
+var unit=deg(h/radius);
+var pitch=(ASPECT+GAP/100)*unit;
+var limit=80+(ASPECT*unit)/2;
+var columns=Math.min(60,Math.max(2,Math.ceil((2*limit)/pitch)));
+var sweep=columns*pitch/2;
+return {h:h,radius:radius,unit:unit,columns:columns,sweep:sweep,limit:Math.min(sweep,limit)};
+}
+function turn(deg_,radius){return 'translateZ('+radius.toFixed(2)+'px) rotateY('+deg_.toFixed(4)+'deg) translateZ('+(-radius).toFixed(2)+'px)'}
+function build(){
+var W=hero.clientWidth,H=hero.clientHeight;
+if(!W||!H)return;
+var m=measure(W,H);
+var tw=ASPECT*m.h, share=tw/SLICES;
+var hide=+(((m.sweep-m.limit)/(2*m.sweep||1))*100).toFixed(4);
+var kf='@keyframes tghOrbit{from{transform:'+turn(-m.sweep,m.radius)+'}to{transform:'+turn(m.sweep,m.radius)+'}'+
+'0%,'+hide+'%,'+(100-hide)+'%,100%{visibility:hidden}'+(hide+0.001)+'%,'+(100-hide-0.001)+'%{visibility:visible}}';
+var st=hero.querySelector('style[data-tgh]');
+if(!st){st=document.createElement('style');st.setAttribute('data-tgh','1');hero.appendChild(st);}
+st.textContent=kf;
+band.style.perspective=(m.radius*CAMERA).toFixed(2)+'px';
+band.style.perspectiveOrigin='50% '+AXIS+'%';
+var mask='linear-gradient(90deg,transparent,#000 '+FADE+'%,#000 '+(100-FADE)+'%,transparent)';
+band.style.maskImage=mask;band.style.webkitMaskImage=mask;
+band.innerHTML='';tiles=[];
+var dur=m.columns*SPEED;
+for(var t=0;t<m.columns;t++){
+(function(t){
+var first=m.columns-1-t;
+var tile=document.createElement('div');
+tile.className='tgh-tile';
+tile.style.left='calc(50% - '+(tw/2).toFixed(2)+'px)';
+tile.style.top='calc('+AXIS+'% - '+(m.h/2).toFixed(2)+'px)';
+tile.style.width=tw.toFixed(2)+'px';
+tile.style.height=m.h.toFixed(2)+'px';
+tile.style.animation='tghOrbit '+dur+'s linear '+(-t*SPEED)+'s infinite';
+var imgs=[];
+for(var k=0;k<SLICES;k++){
+var sl=document.createElement('div');
+sl.className='tgh-slice';
+sl.style.left=((tw-share)/2).toFixed(2)+'px';
+sl.style.width=(k===SLICES-1?share.toFixed(2)+'px':'calc('+share.toFixed(2)+'px + 1px)');
+sl.style.height=m.h.toFixed(2)+'px';
+sl.style.transform=turn((ASPECT/2-(k+0.5)*(ASPECT/SLICES))*m.unit,m.radius);
+var im=document.createElement('img');
+im.draggable=false;im.alt='';
+im.style.left=(-k*share).toFixed(2)+'px';
+im.style.width=tw.toFixed(2)+'px';
+im.style.height=m.h.toFixed(2)+'px';
+im.src=IMGS[first%IMGS.length];
+sl.appendChild(im);tile.appendChild(sl);imgs.push(im);
+}
+tile.addEventListener('animationiteration',function(e){
+var lap=Math.round(e.elapsedTime/dur);
+var next=lap*m.columns+first;
+var src=IMGS[next%IMGS.length];
+for(var k=0;k<imgs.length;k++)imgs[k].src=src;
+});
+band.appendChild(tile);tiles.push(tile);
+})(t);
+}
+band.style.opacity='1';
+}
+build();
+var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(build,150)});
+})();
+</script><section id="products"><div class="wrap"><div class="sec-head"><span class="tag">The collection</span><h2>Featured products</h2></div><div class="grid"><div class="card"><div class="imgw"><div class="pz"><img src="https://payhip.com/cdn-cgi/image/format=auto,width=750/https://pe56d.s3.amazonaws.com/o_1k1riv2ulv3a968fla1enforv1b.png" alt="Pawsitively Perfect: 110+ Gourmet Home-Made Dog Food Recipes for Healthy, Happy Pups" loading="lazy" draggable="false" onerror="this.closest('.imgw').style.display='none'"></div></div><div class="body"><h3>Pawsitively Perfect: 110+ Gourmet Home-Made Dog Food Recipes for Healthy, Happy Pups</h3><div class="price">$5.90</div><a class="get" href="https://payhip.com/PoochWell/" target="_blank" rel="noopener">Get it on Payhip</a></div></div><div class="card"><div class="imgw"><div class="pz"><img src="https://payhip.com/cdn-cgi/image/format=auto,width=750/https://pe56d.s3.amazonaws.com/o_1jof7fsis1g7rjk31uc71v981n4s15.png" alt="Pup-tastic Treats: Guilt-free Snacks for Your Four-legged Companion" loading="lazy" draggable="false" onerror="this.closest('.imgw').style.display='none'"></div></div><div class="body"><h3>Pup-tastic Treats: Guilt-free Snacks for Your Four-legged Companion</h3><div class="price"></div><a class="get" href="https://payhip.com/PoochWell/" target="_blank" rel="noopener">Get it on Payhip</a></div></div><div class="card"><div class="imgw"><div class="pz"><img src="" alt="Special Paws, Special Meals: Delicious and Nutritious Recipes for Dogs with Special Needs" loading="lazy" draggable="false" onerror="this.closest('.imgw').style.display='none'"></div></div><div class="body"><h3>Special Paws, Special Meals: Delicious and Nutritious Recipes for Dogs with Special Needs</h3><div class="price">From $39.00</div><a class="get" href="https://payhip.com/PoochWell/" target="_blank" rel="noopener">Get it on Payhip</a></div></div><div class="card"><div class="imgw"><div class="pz"><img src="" alt="Raising a Happy, Healthy Puppy: Recipes and Feeding Tips for 8 Weeks to 10 Months" loading="lazy" draggable="false" onerror="this.closest('.imgw').style.display='none'"></div></div><div class="body"><h3>Raising a Happy, Healthy Puppy: Recipes and Feeding Tips for 8 Weeks to 10 Months</h3><div class="price">From $39.00</div><a class="get" href="https://payhip.com/PoochWell/" target="_blank" rel="noopener">Get it on Payhip</a></div></div><div class="card"><div class="imgw"><div class="pz"><img src="" alt="DIY Dog Supplements: Easy and Affordable Solutions for Optimal Canine Health" loading="lazy" draggable="false" onerror="this.closest('.imgw').style.display='none'"></div></div><div class="body"><h3>DIY Dog Supplements: Easy and Affordable Solutions for Optimal Canine Health</h3><div class="price">From $39.00</div><a class="get" href="https://payhip.com/PoochWell/" target="_blank" rel="noopener">Get it on Payhip</a></div></div><div class="card"><div class="imgw"><div class="pz"><img src="" alt="Pawsitively Clean: All-Natural Shampoo &amp; Soap Recipes for the Dirty Dog" loading="lazy" draggable="false" onerror="this.closest('.imgw').style.display='none'"></div></div><div class="body"><h3>Pawsitively Clean: All-Natural Shampoo &amp; Soap Recipes for the Dirty Dog</h3><div class="price">From $39.00</div><a class="get" href="https://payhip.com/PoochWell/" target="_blank" rel="noopener">Get it on Payhip</a></div></div></div></div></section><section class="about" id="about"><div class="wrap"><div class="sec-head"><span class="tag">Why us</span><h2>About PoochWell</h2></div><p>PoochWell helps dog owners feed and care for their pups better with vet-minded recipes and practical wellness guides.</p></div></section><section class="cta-band"><h2>Ready to get started?</h2><p>Browse the full collection on the official store and grab your copy today.</p><a class="btn-primary" href="https://payhip.com/PoochWell/" target="_blank" rel="noopener">Go to the store</a></section><footer>PoochWell &middot; Official concept storefront</footer><a class="fab" href="https://payhip.com/PoochWell" target="_blank" rel="noopener" aria-label="Contact"><svg viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zm0 14H6l-2 2V4h16z"/></svg></a><div class="badge">Concept Preview &mdash; Designed by Wellyson</div><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script><script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script><script>
+// smooth scroll (Lenis) with graceful fallback
+try{if(typeof Lenis!=='undefined'){const lenis=new Lenis({lerp:.09});function raf(t){lenis.raf(t);requestAnimationFrame(raf)}requestAnimationFrame(raf)}}catch(e){}
+// stagger hero words
+document.querySelectorAll('.hero h1 .word,.tgh-h1 .word,.svh-h1 .word').forEach((w,i)=>w.style.animationDelay=(.15+i*.09)+'s');
+// GSAP scroll effects, fallback to IntersectionObserver
+if(typeof gsap!=='undefined'&&typeof ScrollTrigger!=='undefined'){
+gsap.registerPlugin(ScrollTrigger);
+gsap.to('.b1',{yPercent:60,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+gsap.to('.b2',{yPercent:-45,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+document.querySelectorAll('.sec-head').forEach(h=>{gsap.from(h.children,{y:34,opacity:0,duration:.8,stagger:.12,ease:'power3.out',scrollTrigger:{trigger:h,start:'top 82%'}})});
+document.querySelectorAll('.sec-head h2').forEach(h=>{
+if(!h.dataset.split){h.dataset.split='1';h.innerHTML=h.textContent.split('').map(ch=>ch===' '?' ':'<span class="ch" style="display:inline-block">'+ch+'</span>').join('')}
+gsap.from(h.querySelectorAll('.ch'),{y:26,opacity:0,rotateX:-50,duration:.6,stagger:.025,ease:'power3.out',scrollTrigger:{trigger:h,start:'top 85%'}});
+});
+gsap.set('.card',{opacity:0,y:30});
+ScrollTrigger.batch('.card',{start:'top 88%',onEnter:els=>{gsap.to(els,{opacity:1,y:0,duration:.7,stagger:.09,ease:'power3.out',overwrite:true});els.forEach((el,i)=>gsap.from(el.querySelectorAll('.body h3,.price,.get'),{y:16,opacity:0,duration:.55,stagger:.08,delay:.15+i*.09,ease:'power3.out'}))}});
+gsap.utils.toArray('.card .pz').forEach(pz=>{gsap.fromTo(pz,{yPercent:-5},{yPercent:5,ease:'none',scrollTrigger:{trigger:pz.closest('.card'),start:'top bottom',end:'bottom top',scrub:true}})});
+gsap.from('.about .wrap > *',{y:30,opacity:0,duration:.8,stagger:.12,ease:'power3.out',scrollTrigger:{trigger:'.about',start:'top 78%'}});
+gsap.from('footer',{y:22,opacity:0,duration:.8,ease:'power3.out',scrollTrigger:{trigger:'footer',start:'top 96%'}});
+gsap.from('nav',{y:-46,opacity:0,duration:.7,ease:'power3.out',delay:.05});
+gsap.from('.about p',{y:30,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.about',start:'top 75%'}});
+gsap.from('.cta-band > *',{y:36,opacity:0,duration:.8,stagger:.14,ease:'power3.out',scrollTrigger:{trigger:'.cta-band',start:'top 78%'}});
+}else{
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.card').forEach((c,i)=>{c.style.transitionDelay=(i%3*80)+'ms';io.observe(c)});
+}
+// animated cursor (fine pointers only)
+(function(){var d=document.querySelector('.cur-d'),r=document.querySelector('.cur-r');if(!d||!window.matchMedia('(hover:hover) and (pointer:fine)').matches)return;var x=innerWidth/2,y=innerHeight/2,rx=x,ry=y;addEventListener('mousemove',e=>{x=e.clientX;y=e.clientY});(function loop(){rx+=(x-rx)*.16;ry+=(y-ry)*.16;d.style.transform='translate('+(x-4)+'px,'+(y-4)+'px)';r.style.transform='translate('+(rx-r.offsetWidth/2)+'px,'+(ry-r.offsetHeight/2)+'px)';requestAnimationFrame(loop)})();document.querySelectorAll('a,button,.card').forEach(el=>{el.addEventListener('mouseenter',()=>document.body.classList.add('cur-big'));el.addEventListener('mouseleave',()=>document.body.classList.remove('cur-big'))})})();
+// anti-copy protections
+document.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('selectstart',e=>{if(!e.target.closest('input,textarea'))e.preventDefault()});
+document.addEventListener('copy',e=>e.preventDefault());
+document.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(e.key==='F12'||(e.ctrlKey&&e.shiftKey&&['i','j','c'].includes(k))||(e.ctrlKey&&['u','s'].includes(k))){e.preventDefault();e.stopPropagation()}});
+document.addEventListener('dragstart',e=>e.preventDefault());
+</script></body></html>
